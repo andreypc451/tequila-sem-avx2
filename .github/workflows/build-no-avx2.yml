@@ -1,0 +1,20 @@
+name: Build sem AVX2
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global pnpm@11.21.0
+      - run: .\scripts\build-no-avx2.ps1 -UpdateRepo '${{ github.repository }}'
+        shell: powershell
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tequila-no-avx2-win64
+          path: dist/tequila-no-avx2-win64.zip
